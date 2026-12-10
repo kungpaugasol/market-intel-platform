@@ -1,0 +1,13 @@
+[project]
+name = "market-intel-codec"
+version = "0.2.0"
+description = "Columnar market-data codecs (MINC container v2)"
+requires-python = ">=3.12,<3.13"
+dependencies = []
+
+[build-system]
+requires = ["hatchling==1.33.0"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/market_intel_codec"]

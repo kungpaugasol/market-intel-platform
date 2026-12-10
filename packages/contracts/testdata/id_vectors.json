@@ -1,0 +1,702 @@
+{
+  "version": 1,
+  "event_id": [
+    {
+      "source": "feed-a",
+      "entity_id": "AAPL",
+      "event_type": "TRADE",
+      "event_ts_us": 1700000000000000,
+      "seq": 1,
+      "expected": "1c55f1d463aa643bd6978707c8babcf7"
+    },
+    {
+      "source": "feed-a",
+      "entity_id": "AAPL",
+      "event_type": "trade",
+      "event_ts_us": 1700000000000000,
+      "seq": 1,
+      "expected": "1c55f1d463aa643bd6978707c8babcf7"
+    },
+    {
+      "source": "  feed-a  ",
+      "entity_id": "  AAPL  ",
+      "event_type": "  TRADE  ",
+      "event_ts_us": 1700000000000000,
+      "seq": 0,
+      "expected": "36385181e132a70227968ae6232f5698"
+    },
+    {
+      "source": "feed-a",
+      "entity_id": "aapl",
+      "event_type": "TRADE",
+      "event_ts_us": 1700000000000000,
+      "seq": 1,
+      "expected": "b1706956da084ac5f58c921bfcdc49b3"
+    },
+    {
+      "source": "feed-a",
+      "entity_id": "AA",
+      "event_type": "BAR",
+      "event_ts_us": 1,
+      "seq": 0,
+      "expected": "cfcb9e7f12f61f0aa02d1c5b4d6f0ece"
+    },
+    {
+      "source": "synthetic",
+      "entity_id": "AAPL",
+      "event_type": "BAR",
+      "event_ts_us": 1767571200000000,
+      "seq": 0,
+      "expected": "fcb1a9f1ad356f95d386ea65a5b94d11"
+    },
+    {
+      "source": "feed-a",
+      "entity_id": "AAPL",
+      "event_type": "TRADE",
+      "event_ts_us": 9000000000000000,
+      "seq": 18446744073709551615,
+      "expected": "3d0fcd10c5fb47a406f83484e8276cf2"
+    },
+    {
+      "source": "XNAS",
+      "entity_id": "BTCUSDT",
+      "event_type": "quote",
+      "event_ts_us": 2234441577111295,
+      "seq": 42,
+      "expected": "a1c77cc6cde782c7262b00d4640e156d"
+    },
+    {
+      "source": "synthetic",
+      "entity_id": "BTCUSDT",
+      "event_type": "TRADE",
+      "event_ts_us": 3258440509320291,
+      "seq": 988552815488,
+      "expected": "2a1dea644bc4b00f6bd476918222697e"
+    },
+    {
+      "source": "XNAS",
+      "entity_id": "AAPL",
+      "event_type": "BAR",
+      "event_ts_us": 7605951381542676,
+      "seq": 42,
+      "expected": "24e7cbf6ede5978527c14916f3d517d6"
+    },
+    {
+      "source": "feed-a",
+      "entity_id": "BTCUSDT",
+      "event_type": "quote",
+      "event_ts_us": 8086059664249774,
+      "seq": 850430382160,
+      "expected": "3aabb9aef9fbbc43df86c08ff074b170"
+    },
+    {
+      "source": "yfinance",
+      "entity_id": "BTCUSDT",
+      "event_type": "quote",
+      "event_ts_us": 3722311908091050,
+      "seq": 42,
+      "expected": "f5a0433e7de6ba84d6250d9504a1028f"
+    },
+    {
+      "source": "XNAS",
+      "entity_id": "MSFT",
+      "event_type": "trade",
+      "event_ts_us": 1055505068614530,
+      "seq": 2,
+      "expected": "98c5a287445b53222a0dccb2dabe3cda"
+    },
+    {
+      "source": "feed-a",
+      "entity_id": "BTCUSDT",
+      "event_type": "trade",
+      "event_ts_us": 3950518978445281,
+      "seq": 42,
+      "expected": "c85bccf60014bd5b7722d48c57634b5d"
+    },
+    {
+      "source": "yfinance",
+      "entity_id": "xnas:aapl",
+      "event_type": "quote",
+      "event_ts_us": 1608474681314262,
+      "seq": 1,
+      "expected": "af6d398ce78232422d17f07095c5fe39"
+    },
+    {
+      "source": "yfinance",
+      "entity_id": "BTCUSDT",
+      "event_type": "TRADE",
+      "event_ts_us": 1035020539413879,
+      "seq": 0,
+      "expected": "e0c5b007d7056198704245e38436a71f"
+    },
+    {
+      "source": "yfinance",
+      "entity_id": "AAPL",
+      "event_type": "BAR",
+      "event_ts_us": 815059974795660,
+      "seq": 752512007132,
+      "expected": "c98c33f91d08b88116ffa8a8f84e7739"
+    },
+    {
+      "source": "feed-b",
+      "entity_id": "SPY",
+      "event_type": "quote",
+      "event_ts_us": 161065143359620,
+      "seq": 1,
+      "expected": "9df5911c43de944b91c30a5bed377b05"
+    },
+    {
+      "source": "feed-b",
+      "entity_id": "xnas:aapl",
+      "event_type": "TRADE",
+      "event_ts_us": 4696568824410919,
+      "seq": 1,
+      "expected": "856835b63c8b65b3c9166a7e5a39f842"
+    },
+    {
+      "source": "synthetic",
+      "entity_id": "xnas:aapl",
+      "event_type": "trade",
+      "event_ts_us": 3322018768061083,
+      "seq": 2,
+      "expected": "d019f32bcd9768bf2399f77cebb63227"
+    },
+    {
+      "source": "yfinance",
+      "entity_id": "ethusdt",
+      "event_type": "QUOTE",
+      "event_ts_us": 254383626880748,
+      "seq": 1,
+      "expected": "aaa8ecb10e007603da5ab077f75142c2"
+    },
+    {
+      "source": "feed-a",
+      "entity_id": "MSFT",
+      "event_type": "quote",
+      "event_ts_us": 969082279393174,
+      "seq": 42,
+      "expected": "91cac6170e5e40d665a13640a754d73e"
+    },
+    {
+      "source": "yfinance",
+      "entity_id": "AAPL",
+      "event_type": "QUOTE",
+      "event_ts_us": 5380853125210157,
+      "seq": 42,
+      "expected": "3ec22da178bbc3c30bf505cef06ee855"
+    },
+    {
+      "source": "synthetic",
+      "entity_id": "BTCUSDT",
+      "event_type": "QUOTE",
+      "event_ts_us": 6765016184850779,
+      "seq": 253898056241,
+      "expected": "d646ea54ee0777494b6425ad8a63f811"
+    },
+    {
+      "source": "synthetic",
+      "entity_id": "SPY",
+      "event_type": "quote",
+      "event_ts_us": 2521884855543056,
+      "seq": 42,
+      "expected": "d4168373a574bc9b54f0a2c32c199f21"
+    },
+    {
+      "source": "XNAS",
+      "entity_id": "xnas:aapl",
+      "event_type": "BAR",
+      "event_ts_us": 5012655303668051,
+      "seq": 0,
+      "expected": "12c58de3fe8c517d15894f0610773482"
+    },
+    {
+      "source": "yfinance",
+      "entity_id": "MSFT",
+      "event_type": "BAR",
+      "event_ts_us": 2683785571687111,
+      "seq": 0,
+      "expected": "6900ae66d785be9c800b002bd4484955"
+    },
+    {
+      "source": "XNAS",
+      "entity_id": "MSFT",
+      "event_type": "trade",
+      "event_ts_us": 6502182235861419,
+      "seq": 0,
+      "expected": "575d7db51fb79df708a6b8ad7fe7a265"
+    },
+    {
+      "source": "feed-a",
+      "entity_id": "BTCUSDT",
+      "event_type": "bar",
+      "event_ts_us": 4448497402908629,
+      "seq": 0,
+      "expected": "cd9b926d4463f5ac150c8397406d027b"
+    },
+    {
+      "source": "feed-a",
+      "entity_id": "ethusdt",
+      "event_type": "trade",
+      "event_ts_us": 5608673547253813,
+      "seq": 90484112034,
+      "expected": "9ce0e8f5a4d383093b08a3a02dbbdb59"
+    },
+    {
+      "source": "feed-b",
+      "entity_id": "BTCUSDT",
+      "event_type": "TRADE",
+      "event_ts_us": 2952626179785105,
+      "seq": 2,
+      "expected": "ca605af62a726cf27d38fe9d080e830e"
+    },
+    {
+      "source": "yfinance",
+      "entity_id": "BTCUSDT",
+      "event_type": "QUOTE",
+      "event_ts_us": 3984120200685347,
+      "seq": 1069166696363,
+      "expected": "2325400398eebee9a1d8456cba08f9b2"
+    },
+    {
+      "source": "feed-b",
+      "entity_id": "BTCUSDT",
+      "event_type": "quote",
+      "event_ts_us": 535301792390170,
+      "seq": 1,
+      "expected": "8864d4a2cc6e92c14b7adf18a07c3ca8"
+    },
+    {
+      "source": "synthetic",
+      "entity_id": "AAPL",
+      "event_type": "QUOTE",
+      "event_ts_us": 5542441571014291,
+      "seq": 2,
+      "expected": "68ddd460b5a8304af8b1d0110253770a"
+    },
+    {
+      "source": "feed-b",
+      "entity_id": "SPY",
+      "event_type": "bar",
+      "event_ts_us": 4201769557237483,
+      "seq": 1,
+      "expected": "9d02abaec906746ed598a44c79a725c6"
+    },
+    {
+      "source": "synthetic",
+      "entity_id": "AAPL",
+      "event_type": "bar",
+      "event_ts_us": 982808986252851,
+      "seq": 581046172255,
+      "expected": "29edcd0a0b2f805f9941decbf659f701"
+    },
+    {
+      "source": "feed-a",
+      "entity_id": "xnas:aapl",
+      "event_type": "BAR",
+      "event_ts_us": 7812216094494644,
+      "seq": 0,
+      "expected": "95e1a2e054c468c084a7dd6e65495f85"
+    },
+    {
+      "source": "XNAS",
+      "entity_id": "xnas:aapl",
+      "event_type": "TRADE",
+      "event_ts_us": 896988354491149,
+      "seq": 2,
+      "expected": "ab897300745e1f99ec848334e3a37946"
+    },
+    {
+      "source": "feed-b",
+      "entity_id": "MSFT",
+      "event_type": "bar",
+      "event_ts_us": 8906370381884860,
+      "seq": 42,
+      "expected": "7f3fe75063e19a38ebd9f426935a9b1d"
+    },
+    {
+      "source": "feed-a",
+      "entity_id": "AAPL",
+      "event_type": "trade",
+      "event_ts_us": 7148503305315987,
+      "seq": 1,
+      "expected": "f18080ad38fb397f174661080f94db47"
+    },
+    {
+      "source": "XNAS",
+      "entity_id": "BTCUSDT",
+      "event_type": "QUOTE",
+      "event_ts_us": 4518182194303989,
+      "seq": 0,
+      "expected": "411beb5295871c1864ccd7ae43f592ed"
+    },
+    {
+      "source": "XNAS",
+      "entity_id": "MSFT",
+      "event_type": "quote",
+      "event_ts_us": 7163886412650865,
+      "seq": 1,
+      "expected": "c8a6d71e04dc57ddf3e40e8193c1eb94"
+    },
+    {
+      "source": "synthetic",
+      "entity_id": "BTCUSDT",
+      "event_type": "TRADE",
+      "event_ts_us": 7976814026753449,
+      "seq": 0,
+      "expected": "a2cc8117b4c2788d0955a1e7bafc48e1"
+    },
+    {
+      "source": "synthetic",
+      "entity_id": "AAPL",
+      "event_type": "QUOTE",
+      "event_ts_us": 4379968569440332,
+      "seq": 42,
+      "expected": "7e6ebdd64fb027f0ea336b7c6b63b9aa"
+    },
+    {
+      "source": "feed-b",
+      "entity_id": "xnas:aapl",
+      "event_type": "bar",
+      "event_ts_us": 6837146626607405,
+      "seq": 1,
+      "expected": "7b032c7dfead08119a61669f906de45b"
+    },
+    {
+      "source": "feed-b",
+      "entity_id": "MSFT",
+      "event_type": "TRADE",
+      "event_ts_us": 8318140706625819,
+      "seq": 42,
+      "expected": "9e77ce8798eea50b59180d62887e2f51"
+    },
+    {
+      "source": "XNAS",
+      "entity_id": "SPY",
+      "event_type": "trade",
+      "event_ts_us": 845251758068567,
+      "seq": 731040656769,
+      "expected": "bdce4d40a4dde8b9ee23a60f309725ba"
+    }
+  ],
+  "signal_id": [
+    {
+      "signal_type": "vol",
+      "entity_id": "BTCUSDT",
+      "window_end_ts_us": 5746876194688045,
+      "model_version": "momentum-v1",
+      "expected": "5b81432dba77a3c62e352ccca18537fe"
+    },
+    {
+      "signal_type": "mean-reversion",
+      "entity_id": "xnas:aapl",
+      "window_end_ts_us": 1570899535054047,
+      "model_version": "rank-v2",
+      "expected": "016719d9aed2159efe1c22468f9e031d"
+    },
+    {
+      "signal_type": "vol",
+      "entity_id": "MSFT",
+      "window_end_ts_us": 289230314363610,
+      "model_version": " Momentum-v1 ",
+      "expected": "667f3e6cd78474142212480345550247"
+    },
+    {
+      "signal_type": "momentum",
+      "entity_id": "SPY",
+      "window_end_ts_us": 8502867440156136,
+      "model_version": "momentum-v1",
+      "expected": "a96adfa04a7434add167fff1e7717a42"
+    },
+    {
+      "signal_type": "Momentum",
+      "entity_id": "AAPL",
+      "window_end_ts_us": 3894633586555946,
+      "model_version": " Momentum-v1 ",
+      "expected": "4cab24752d9c489da892e1dc988733c1"
+    },
+    {
+      "signal_type": "mean-reversion",
+      "entity_id": "xnas:aapl",
+      "window_end_ts_us": 1373676665284953,
+      "model_version": "momentum-v1",
+      "expected": "a1a780d067cdd402a96508b125d56ac3"
+    },
+    {
+      "signal_type": "momentum",
+      "entity_id": "ethusdt",
+      "window_end_ts_us": 2297862896821000,
+      "model_version": " Momentum-v1 ",
+      "expected": "a324ac8e1ecd2a0520706cd865a107a2"
+    },
+    {
+      "signal_type": "Momentum",
+      "entity_id": "BTCUSDT",
+      "window_end_ts_us": 6140883098339981,
+      "model_version": "momentum-v1",
+      "expected": "0f7244bf7061208a8823e8433972d0a1"
+    },
+    {
+      "signal_type": "mean-reversion",
+      "entity_id": "MSFT",
+      "window_end_ts_us": 2939571113540222,
+      "model_version": "rank-v2",
+      "expected": "2db6a017a05d8bbc754b5c3d620594da"
+    },
+    {
+      "signal_type": "vol",
+      "entity_id": "ethusdt",
+      "window_end_ts_us": 2161106150595220,
+      "model_version": "rank-v2",
+      "expected": "76f6fea63d61372f8a00184c7a7fa9ee"
+    },
+    {
+      "signal_type": "Momentum",
+      "entity_id": "BTCUSDT",
+      "window_end_ts_us": 7930655736274171,
+      "model_version": "momentum-v1",
+      "expected": "52f3f85f11ebc9962b5b0f25ef21cba1"
+    },
+    {
+      "signal_type": "momentum",
+      "entity_id": "ethusdt",
+      "window_end_ts_us": 8413461278239100,
+      "model_version": " Momentum-v1 ",
+      "expected": "71ea5262f824d56ae132bd9795d73b08"
+    },
+    {
+      "signal_type": "mean-reversion",
+      "entity_id": "xnas:aapl",
+      "window_end_ts_us": 8847821358675842,
+      "model_version": " Momentum-v1 ",
+      "expected": "fd9a5308ddf3f30c993581dd0fbdf0b4"
+    },
+    {
+      "signal_type": "Momentum",
+      "entity_id": "BTCUSDT",
+      "window_end_ts_us": 3028313245827054,
+      "model_version": "momentum-v1",
+      "expected": "b9c01d155b351ddbe470e51d33f28afe"
+    },
+    {
+      "signal_type": "vol",
+      "entity_id": "ethusdt",
+      "window_end_ts_us": 4022396446694031,
+      "model_version": " Momentum-v1 ",
+      "expected": "36a0e8e8dbf7a3061941b35192af1641"
+    }
+  ],
+  "opportunity_id": [
+    {
+      "strategy": "pairs",
+      "subject": "XNAS:AAPL",
+      "horizon": "5d",
+      "computed_ts_us": 6744143121967737,
+      "model_version": "rank-v1",
+      "expected": "3be27c4e741ea2874163a89fb4983e15"
+    },
+    {
+      "strategy": "xsec-rank",
+      "subject": "portfolio-1",
+      "horizon": "5d",
+      "computed_ts_us": 7957399920142825,
+      "model_version": " rank-v1 ",
+      "expected": "a2b478ca71374494002972f743b95e33"
+    },
+    {
+      "strategy": "XSEC-RANK",
+      "subject": "portfolio-1",
+      "horizon": "1h",
+      "computed_ts_us": 8582310272694257,
+      "model_version": " rank-v1 ",
+      "expected": "5d64d42e9b42a9c8da6181b50f92e6bd"
+    },
+    {
+      "strategy": "XSEC-RANK",
+      "subject": "portfolio-1",
+      "horizon": "1d",
+      "computed_ts_us": 6485785325336143,
+      "model_version": "rank-v1",
+      "expected": "df477841859fa99da170bfe4c99d6582"
+    },
+    {
+      "strategy": "xsec-rank",
+      "subject": "AAPL",
+      "horizon": "1h",
+      "computed_ts_us": 660668418875467,
+      "model_version": " rank-v1 ",
+      "expected": "771790b552357b55a9e0132c1397eb20"
+    },
+    {
+      "strategy": "pairs",
+      "subject": "XNAS:AAPL",
+      "horizon": "1d",
+      "computed_ts_us": 5214173893406983,
+      "model_version": "rank-v2",
+      "expected": "4cbcea15a8f15fbd988a0fe6306fd888"
+    },
+    {
+      "strategy": "pairs",
+      "subject": "portfolio-1",
+      "horizon": "1h",
+      "computed_ts_us": 1843140432727782,
+      "model_version": "rank-v1",
+      "expected": "0a962c51abb537684533d3ef669c0b3e"
+    },
+    {
+      "strategy": "xsec-rank",
+      "subject": "XNAS:AAPL",
+      "horizon": "1h",
+      "computed_ts_us": 5985141461565966,
+      "model_version": "rank-v1",
+      "expected": "0d19562dde040540bd66ba49ba037bb0"
+    },
+    {
+      "strategy": "xsec-rank",
+      "subject": "portfolio-1",
+      "horizon": "1d",
+      "computed_ts_us": 6071791263711631,
+      "model_version": " rank-v1 ",
+      "expected": "bb1084b28e68083a1f01e7f7532f7702"
+    },
+    {
+      "strategy": "xsec-rank",
+      "subject": "aapl",
+      "horizon": "1h",
+      "computed_ts_us": 439080670688430,
+      "model_version": "rank-v1",
+      "expected": "a0a6eb09f58d74d2ce0d27d5f71b2823"
+    },
+    {
+      "strategy": "XSEC-RANK",
+      "subject": "portfolio-1",
+      "horizon": "5d",
+      "computed_ts_us": 6382652285935911,
+      "model_version": "rank-v1",
+      "expected": "225e05214dc5ddac2cb91e894ddf934b"
+    },
+    {
+      "strategy": "XSEC-RANK",
+      "subject": "XNAS:AAPL",
+      "horizon": "5d",
+      "computed_ts_us": 2354511461968484,
+      "model_version": "rank-v2",
+      "expected": "31755d33bd2fea9134fd5d0e7b43e129"
+    },
+    {
+      "strategy": "xsec-rank",
+      "subject": "portfolio-1",
+      "horizon": "1h",
+      "computed_ts_us": 2513964775932102,
+      "model_version": "rank-v1",
+      "expected": "a82e54772db8c641d7fc9e4cfe517f57"
+    },
+    {
+      "strategy": "pairs",
+      "subject": "XNAS:AAPL",
+      "horizon": "5d",
+      "computed_ts_us": 7310746365458900,
+      "model_version": "rank-v2",
+      "expected": "3c3eed89d041b8aeaca23fddee71e680"
+    },
+    {
+      "strategy": "XSEC-RANK",
+      "subject": "XNAS:AAPL",
+      "horizon": "1h",
+      "computed_ts_us": 4157177093346598,
+      "model_version": "rank-v1",
+      "expected": "bebd7e6420a1f38301bae88203c3d32d"
+    }
+  ],
+  "canonical_entity_id": [
+    {
+      "symbol": "aapl",
+      "venue": null,
+      "expected": "AAPL"
+    },
+    {
+      "symbol": " aapl ",
+      "venue": null,
+      "expected": "AAPL"
+    },
+    {
+      "symbol": "aapl",
+      "venue": "xnas",
+      "expected": "XNAS:AAPL"
+    },
+    {
+      "symbol": "BTCUSDT",
+      "venue": null,
+      "expected": "BTCUSDT"
+    },
+    {
+      "symbol": "spy",
+      "venue": "arca",
+      "expected": "ARCA:SPY"
+    },
+    {
+      "symbol": "MSFT",
+      "venue": "XNAS",
+      "expected": "XNAS:MSFT"
+    }
+  ],
+  "invalid": {
+    "event_id": [
+      {
+        "source": "",
+        "entity_id": "AAPL",
+        "event_type": "TRADE",
+        "event_ts_us": 1,
+        "seq": 0
+      },
+      {
+        "source": "   ",
+        "entity_id": "AAPL",
+        "event_type": "TRADE",
+        "event_ts_us": 1,
+        "seq": 0
+      },
+      {
+        "source": "feed-a",
+        "entity_id": "",
+        "event_type": "TRADE",
+        "event_ts_us": 1,
+        "seq": 0
+      },
+      {
+        "source": "feed-a",
+        "entity_id": "AAPL",
+        "event_type": "TRADE",
+        "event_ts_us": 0,
+        "seq": 0
+      },
+      {
+        "source": "feed-a",
+        "entity_id": "AAPL",
+        "event_type": "TRADE",
+        "event_ts_us": -1,
+        "seq": 0
+      },
+      {
+        "source": "feed-a",
+        "entity_id": "AAPL",
+        "event_type": "",
+        "event_ts_us": 1,
+        "seq": 0
+      }
+    ],
+    "canonical_entity_id": [
+      {
+        "symbol": "AA BB",
+        "venue": null
+      },
+      {
+        "symbol": "AA\u00a0BB",
+        "venue": null
+      },
+      {
+        "symbol": "AAPL",
+        "venue": "XN AS"
+      }
+    ]
+  }
+}

@@ -1,0 +1,99 @@
+// Command consumer sinks Kafka events into ClickHouse and Redis idempotently.
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	"os/signal"
+	"syscall"
+
+	"github.com/kungpaugasol/market-intel-platform/packages/ingestion/clickhouse"
+	"github.com/kungpaugasol/market-intel-platform/packages/ingestion/config"
+	"github.com/kungpaugasol/market-intel-platform/packages/ingestion/kafka"
+	"github.com/kungpaugasol/market-intel-platform/packages/ingestion/logging"
+	"github.com/kungpaugasol/market-intel-platform/packages/ingestion/redis"
+	"github.com/kungpaugasol/market-intel-platform/packages/ingestion/sinks"
+)
+
+func main() {
+	if err := run(); err != nil {
+		fmt.Fprintln(os.Stderr, "consumer:", err)
+		os.Exit(1)
+	}
+}
+
+func run() error {
+	cfg := config.Load()
+	logger := logging.Init(cfg.LogLevel, cfg.LogFormat)
+
+	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
+	defer stop()
+
+	redisWriter, err := redis.NewWriter(redis.Config{
+		Addr:      cfg.RedisAddr,
+		Password:  cfg.RedisPassword,
+		DB:        cfg.RedisDB,
+		KeyPrefix: cfg.RedisKeyPrefix,
+	})
+	if err != nil {
+		return fmt.Errorf("create redis writer: %w", err)
+	}
+	defer func() {
+		if err := redisWriter.Close(); err != nil {
+			logger.Error("closing redis writer", "err", err)
+		}
+	}()
+
+	clickhouseWriter, err := clickhouse.NewWriter(clickhouse.Config{
+		DSN:             cfg.ClickHouseDSN,
+		Table:           cfg.ClickHouseTable,
+		MaxOpenConns:    cfg.ClickHouseMaxOpenConns,
+		MaxIdleConns:    cfg.ClickHouseMaxIdleConns,
+		ConnMaxLifetime: cfg.ClickHouseConnMaxLifetime,
+		DialTimeout:     cfg.ClickHouseDialTimeout,
+	})
+	if err != nil {
+		return fmt.Errorf("create clickhouse writer: %w", err)
+	}
+	defer func() {
+		if err := clickhouseWriter.Close(); err != nil {
+			logger.Error("closing clickhouse writer", "err", err)
+		}
+	}()
+	if err := clickhouseWriter.EnsureSchema(ctx); err != nil {
+		return err
+	}
+	if err := redisWriter.Ping(ctx); err != nil {
+		return fmt.Errorf("ping redis: %w", err)
+	}
+	logger.Info("connected to stores",
+		"redis", cfg.RedisAddr,
+		"clickhouse_table", cfg.ClickHouseTable,
+	)
+
+	consumer, err := kafka.NewConsumer(
+		kafka.Config{
+			Brokers: cfg.KafkaBrokers,
+			Topic:   cfg.KafkaTopic,
+			Group:   cfg.KafkaGroup,
+		},
+		[]sinks.EventWriter{redisWriter, clickhouseWriter},
+		kafka.WithLogger(logger),
+	)
+	if err != nil {
+		return fmt.Errorf("create kafka consumer: %w", err)
+	}
+
+	logger.Info("starting consumer",
+		"brokers", cfg.KafkaBrokers,
+		"topic", cfg.KafkaTopic,
+		"group", cfg.KafkaGroup,
+		"writers", []string{"redis", "clickhouse"},
+	)
+	if err := consumer.Run(ctx); err != nil {
+		return err
+	}
+	logger.Info("consumer stopped")
+	return nil
+}

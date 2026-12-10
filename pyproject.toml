@@ -1,0 +1,92 @@
+[project]
+name = "market-intel-platform"
+version = "0.2.0"
+description = "Unified quantitative market intelligence platform"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "market-intel-contracts",
+    "market-intel-codec",
+    "market-intel-compute",
+    "market-intel-ingestion",
+    "market-intel-serving",
+]
+
+[tool.uv.sources]
+market-intel-contracts = { workspace = true }
+market-intel-codec = { workspace = true }
+market-intel-compute = { workspace = true }
+market-intel-ingestion = { workspace = true }
+market-intel-serving = { workspace = true }
+
+[tool.uv]
+# Legacy dev-dependencies table (supported by uv >= 0.4; kept for uv 0.5.x compat).
+dev-dependencies = [
+    "pytest==9.2.0",
+    "ruff==0.17.7",
+    "mypy==2.4.1",
+]
+
+[tool.uv.workspace]
+members = [
+    "packages/contracts",
+    "packages/codec",
+    "packages/compute",
+    "packages/ingestion",
+    "packages/serving",
+]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+extend-exclude = [
+    "packages/contracts/gen",
+    "operator-fusion-engine",
+    "legacy",
+    "legacy-src",
+]
+src = [
+    "packages/contracts/src",
+    "packages/codec/src",
+    "packages/compute/src",
+    "packages/ingestion/src",
+    "packages/serving/src",
+    "packages/contracts/gen/python",
+    "benchmarks",
+]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = false
+warn_unused_configs = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+addopts = "-q"
+# Never collect stale/archived trees that may be staged temporarily.
+norecursedirs = [".git", ".venv", ".tools", "operator-fusion-engine", "legacy", "legacy-src"]
+testpaths = [
+    "packages/contracts/tests",
+    "packages/codec/tests",
+    "packages/compute/tests",
+    "packages/ingestion/tests",
+    "packages/serving/tests",
+    "tests",
+]
+pythonpath = [
+    ".",
+    "packages/contracts/src",
+    "packages/codec/src",
+    "packages/compute/src",
+    "packages/ingestion/src",
+    "packages/serving/src",
+    "packages/contracts/gen/python",
+]
+markers = [
+    "integration: cross-package end-to-end tests (run by `make e2e`)",
+]

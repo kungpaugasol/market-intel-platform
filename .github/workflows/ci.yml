@@ -1,0 +1,40 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      - name: Set up uv (Python 3.12)
+        uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+          enable-cache: true
+
+      - name: Install pinned codegen toolchain (protoc + protoc-gen-go)
+        run: bash scripts/install_codegen_tools.sh
+
+      - name: Sync Python environment
+        run: uv sync --frozen
+
+      - name: Verify generated bindings are committed and up to date
+        run: make proto-check
+
+      - name: Run checks
+        run: make check

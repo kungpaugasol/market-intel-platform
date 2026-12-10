@@ -1,0 +1,131 @@
+// Canonical market-intelligence contracts.
+//
+// Conventions:
+//   * All timestamps are UTC epoch microseconds (int64), field names end in `_us`.
+//   * Every top-level message carries `schema_version` (semver MAJOR.MINOR).
+//   * IDs are 32-character lowercase hex (sha256 prefix), see packages/contracts/ids.
+//   * Field numbers are append-only within a major schema version.
+syntax = "proto3";
+
+package market_intel.v1;
+
+option go_package = "github.com/kungpaugasol/market-intel-platform/packages/contracts/gen/go/market_intel/v1;marketintelv1";
+option java_multiple_files = true;
+option java_package = "com.marketintel.v1";
+
+enum EntityType {
+  ENTITY_TYPE_UNSPECIFIED = 0;
+  ENTITY_TYPE_EQUITY = 1;
+  ENTITY_TYPE_CRYPTO = 2;
+  ENTITY_TYPE_FX = 3;
+  ENTITY_TYPE_INDEX = 4;
+  ENTITY_TYPE_FUTURE = 5;
+}
+
+enum EventType {
+  EVENT_TYPE_UNSPECIFIED = 0;
+  EVENT_TYPE_TRADE = 1;
+  EVENT_TYPE_QUOTE = 2;
+  EVENT_TYPE_BAR = 3;
+}
+
+enum EventSide {
+  EVENT_SIDE_UNSPECIFIED = 0;
+  EVENT_SIDE_BUY = 1;
+  EVENT_SIDE_SELL = 2;
+}
+
+message Trade {
+  double price = 1;
+  int64 quantity = 2;
+  EventSide side = 3;
+  uint64 trade_seq = 4;
+}
+
+message Quote {
+  double bid_price = 1;
+  double ask_price = 2;
+  int64 bid_quantity = 3;
+  int64 ask_quantity = 4;
+}
+
+message Bar {
+  string interval = 1;          // e.g. "1m", "1d"
+  int64 bar_start_ts_us = 2;    // UTC epoch microseconds
+  double open = 3;
+  double high = 4;
+  double low = 5;
+  double close = 6;
+  double volume = 7;
+}
+
+message MarketEvent {
+  string event_id = 1;          // deterministic, see ids.event_id
+  string entity_id = 2;         // canonical instrument id
+  EntityType entity_type = 3;
+  EventType event_type = 4;
+  int64 event_ts_us = 5;        // source/exchange time, UTC us
+  int64 ingest_ts_us = 6;       // platform receipt time, UTC us
+  uint64 seq = 7;               // per-entity monotonic sequence
+  string source = 8;            // feed/venue identifier
+  string schema_version = 9;    // semver "MAJOR.MINOR"
+
+  oneof payload {
+    Trade trade = 10;
+    Quote quote = 11;
+    Bar bar = 12;
+  }
+}
+
+message SignalEvent {
+  string signal_id = 1;
+  string entity_id = 2;
+  string signal_type = 3;
+  double value = 4;
+  double confidence = 5;              // in [0, 1]
+  int64 window_start_ts_us = 6;
+  int64 window_end_ts_us = 7;
+  int64 computed_ts_us = 8;
+  string model_version = 9;
+  repeated string upstream_event_ids = 10;
+  string schema_version = 11;
+  map<string, string> metadata = 12;   // deterministic, non-identifying context
+  int64 watermark_us = 13;             // watermark used when the signal fired
+}
+
+message OpportunityEvent {
+  string opportunity_id = 1;
+  string subject = 2;                 // entity_id or portfolio_id
+  double ranking_score = 3;
+  string horizon = 4;
+  repeated string signal_ids = 5;
+  string rationale = 6;
+  int64 computed_ts_us = 7;
+  string model_version = 8;
+  string schema_version = 9;
+  string strategy = 10;               // identifier of the ranking strategy
+  map<string, string> metadata = 11;  // deterministic, non-identifying context
+  int64 window_start_ts_us = 12;
+  int64 window_end_ts_us = 13;
+  int64 watermark_us = 14;
+}
+
+message BatchRecord {
+  string event_id = 1;
+  string entity_id = 2;
+  EntityType entity_type = 3;
+  EventType event_type = 4;
+  int64 event_ts_us = 5;
+  int64 ingest_ts_us = 6;
+  uint64 seq = 7;
+  string source = 8;
+  string schema_version = 9;
+  string batch_id = 10;
+  string run_id = 11;
+
+  oneof payload {
+    Trade trade = 13;
+    Quote quote = 14;
+    Bar bar = 15;
+  }
+}

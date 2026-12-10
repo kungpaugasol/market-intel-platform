@@ -1,0 +1,13 @@
+[project]
+name = "market-intel-contracts"
+version = "0.1.0"
+description = "Canonical message contracts, deterministic IDs, and schema rules"
+requires-python = ">=3.12,<3.13"
+dependencies = ["protobuf==7.37.0"]
+
+[build-system]
+requires = ["hatchling==1.33.0"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/market_intel_contracts"]

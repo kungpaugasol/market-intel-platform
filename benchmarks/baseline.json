@@ -1,0 +1,44 @@
+{
+  "comparisons": {
+    "codegen_vs_eager": {
+      "speedup_p50": 1.6353984422541004,
+      "throughput_ratio": 1.6504648077397222
+    },
+    "codegen_vs_rowwise": {
+      "speedup_p50": 0.9675273265733549,
+      "throughput_ratio": 0.9733774761797669
+    },
+    "codegen_vs_walk": {
+      "speedup_p50": 3.088483149215205,
+      "throughput_ratio": 3.1354883212705613
+    },
+    "stream_vs_batch": {
+      "speedup_p50": 0.140002204656626,
+      "throughput_ratio": 0.1401275859593486
+    }
+  },
+  "created_utc": "2026-12-10T19:25:21.236821+00:00",
+  "inputs": {
+    "codec_decode_ohlcv": "db5693c102bd70917ab2eb826e0c833d",
+    "codec_encode_ohlcv": "db5693c102bd70917ab2eb826e0c833d",
+    "e2e_stream_service": "70f68f0fd17b07328cd3ba8105713302",
+    "fusion_codegen": "bc996c713973a05370b4e8e9abc76821",
+    "fusion_eager_vectorized": "bc996c713973a05370b4e8e9abc76821",
+    "fusion_rowwise": "bc996c713973a05370b4e8e9abc76821",
+    "fusion_walk": "bc996c713973a05370b4e8e9abc76821",
+    "pipeline_batch": "30b8ff9828a8e6d2cad8951ef1184dc0:19e88e4e374438b684d0d2224bcefa42",
+    "pipeline_stream": "30b8ff9828a8e6d2cad8951ef1184dc0:19e88e4e374438b684d0d2224bcefa42"
+  },
+  "metrics": {
+    "codec_decode_ohlcv": {
+      "bytes_per_row": 30.75326,
+      "compression_ratio": 1.5608101385023896
+    },
+    "codec_encode_ohlcv": {
+      "bytes_per_row": 30.75326,
+      "compression_ratio": 1.5608101385023896
+    }
+  },
+  "profile": "standard",
+  "schema_version": 1
+}

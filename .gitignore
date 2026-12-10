@@ -1,0 +1,32 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Pinned local codegen toolchain (installed by `make tools`)
+.tools/
+
+# Build artifacts
+build/
+dist/
+*.so
+
+# Legacy source trees must never live in the active workspace. If one is
+# temporarily staged here, keep it ignored so tooling/agents do not pick it up.
+/operator-fusion-engine/
+/legacy/
+/legacy-src/
+
+# OS / editor
+.DS_Store
+.idea/
+*.swp
+
+# Stage 4 benchmark reports (regenerate locally)
+benchmarks/results/

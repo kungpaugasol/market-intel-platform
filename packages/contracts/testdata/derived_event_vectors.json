@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "signal_event": {
+    "fields": {
+      "entity_id": "AAPL",
+      "signal_type": "momentum",
+      "value": 0.125,
+      "confidence": 0.75,
+      "window_start_ts_us": 1699999999999000,
+      "window_end_ts_us": 1700000000000000,
+      "computed_ts_us": 1700000000000001,
+      "watermark_us": 1699999999999500,
+      "model_version": "momentum-v1",
+      "upstream_event_ids": ["e2", "e1"],
+      "metadata": {"b": "2", "a": "1"}
+    },
+    "expected_id": "634e959510dcf0398c64d4d2a24ed56a",
+    "expected_wire_hex": "0a20363334653935393531306463663033393863363464346432613234656435366112044141504c1a086d6f6d656e74756d21000000000000c03f29000000000000e83f3098f8f8c0c1c48203388080f9c0c1c48203408180f9c0c1c482034a0b6d6f6d656e74756d2d763152026532520265315a03312e3062060a016112013162060a0162120132688cfcf8c0c1c48203"
+  },
+  "opportunity_event": {
+    "fields": {
+      "strategy": "xsec",
+      "subject": "AAPL",
+      "ranking_score": 0.5,
+      "horizon": "1d",
+      "signal_ids": ["634e959510dcf0398c64d4d2a24ed56a", "ffffffffffffffffffffffffffffffff"],
+      "rationale": "{\"raw_score\":0.1}",
+      "computed_ts_us": 1700000000000000,
+      "window_start_ts_us": 1699999999999000,
+      "window_end_ts_us": 1700000000000000,
+      "watermark_us": 1699999999999500,
+      "model_version": "rank-v1",
+      "metadata": {"k": "v"}
+    },
+    "expected_id": "a1a389717cc21e53c74983d733159f3f",
+    "expected_wire_hex": "0a20613161333839373137636332316535336337343938336437333331353966336612044141504c19000000000000e03f220231642a2036333465393539353130646366303339386336346434643261323465643536612a20666666666666666666666666666666666666666666666666666666666666666632117b227261775f73636f7265223a302e317d388080f9c0c1c48203420772616e6b2d76314a03312e305204787365635a060a016b1201766098f8f8c0c1c48203688080f9c0c1c48203708cfcf8c0c1c48203"
+  }
+}
